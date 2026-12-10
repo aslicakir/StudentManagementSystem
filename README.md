@@ -1,43 +1,37 @@
 # Student Course Management System
 
-This project was developed using Java Swing JFrame and MySQL database.
+A Java Swing desktop application for managing students, courses, and course enrollments with MySQL.
 
-## Project Features
+## Features
 
-* Add Student
-* Update Student
-* Delete Student
-* Add Courses
-* Student Course Enrollment
-* Multiple JTable Usage
-* JDBC Database Connection
+- Add, update, list, and delete student records
+- Add, list, and delete courses
+- Enroll a student by student number and course code
+- Prevent duplicate student numbers, email addresses, course codes, and enrollments
+- Keep enrollment relationships with foreign keys
 
-## Technologies Used
+## Requirements
 
-* Java
-* Java Swing
-* MySQL
-* JDBC
-* Eclipse IDE
-* WampServer
+- JDK 17 or later
+- MySQL 8 or later
+- MySQL Connector/J added to the project's classpath
 
-## Database Tables
+## Database setup
 
-* students
-* courses
-* enrollments
+1. Open MySQL Workbench or another MySQL client.
+2. Run `database/schema.sql` to create the `school_db` database and tables.
+3. Set the connection values for the application:
+   - `DB_URL`: defaults to `jdbc:mysql://localhost:3306/school_db?useSSL=false&serverTimezone=UTC`
+   - `DB_USER`: defaults to `root`
+   - `DB_PASSWORD`: defaults to an empty value
 
-## Project Description
+For Eclipse, open **Run Configurations → Environment** and add these variables. Avoid saving real database passwords in source files.
 
-This system allows users to manage students, courses and enrollments through a graphical user interface.
-All data is stored inside a MySQL database and connected using JDBC.
+## Run in Eclipse
 
-## Screenshots
+1. Import `StudentManagementSystem` as an existing Java project.
+2. Add the MySQL Connector/J JAR to the project's build path.
+3. Confirm MySQL is running and the database setup is complete.
+4. Run `StudentFrame.java` from `StudentManagementSystem/src`.
 
-The project documentation contains screenshots of:
-
-* JTable screens
-* MySQL database tables
-* Eclipse project structure
-* Database connection
-* Application interface
+To create an enrollment, enter an existing **Student No** and **Course Code**. Deleting a student or course also removes its enrollments.
